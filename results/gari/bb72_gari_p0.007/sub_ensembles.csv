@@ -1,0 +1,9 @@
+code,memory,distance,rounds,error_rate,noise_model,circuit,A,B,basis,setup,members,shots,errors,logical_error_rate,converged_rate,valid_rate,mean_iterations,mean_member_iterations
+bicycle_bivariate_72_12_6,Z,6,6,0.007,uniform_circuit,bicycle_bivariate_72_12_6_memory_Z,x^3+y+y^2,y^3+x+x^2,CX,gari_pert8_1e-4,1,12000,2837,0.23641666666666666,0.82425,0.82425,102.95475,102.95475
+bicycle_bivariate_72_12_6,Z,6,6,0.007,uniform_circuit,bicycle_bivariate_72_12_6_memory_Z,x^3+y+y^2,y^3+x+x^2,CX,gari_pert8_1e-4,2,12000,2590,0.21583333333333332,0.8514166666666667,0.8514166666666667,88.17308333333334,206.16858333333334
+bicycle_bivariate_72_12_6,Z,6,6,0.007,uniform_circuit,bicycle_bivariate_72_12_6_memory_Z,x^3+y+y^2,y^3+x+x^2,CX,gari_pert8_1e-4,3,12000,2515,0.20958333333333334,0.8644166666666667,0.8644166666666667,81.16733333333333,308.9508333333333
+bicycle_bivariate_72_12_6,Z,6,6,0.007,uniform_circuit,bicycle_bivariate_72_12_6_memory_Z,x^3+y+y^2,y^3+x+x^2,CX,gari_pert8_1e-4,4,12000,2459,0.20491666666666666,0.8718333333333333,0.8718333333333333,76.77058333333333,411.8925
+bicycle_bivariate_72_12_6,Z,6,6,0.007,uniform_circuit,bicycle_bivariate_72_12_6_memory_Z,x^3+y+y^2,y^3+x+x^2,CX,gari_pert8_1e-4,5,12000,2419,0.20158333333333334,0.87775,0.87775,73.287,515.3425
+bicycle_bivariate_72_12_6,Z,6,6,0.007,uniform_circuit,bicycle_bivariate_72_12_6_memory_Z,x^3+y+y^2,y^3+x+x^2,CX,gari_pert8_1e-4,6,12000,2389,0.19908333333333333,0.8831666666666667,0.8831666666666667,70.835,618.52375
+bicycle_bivariate_72_12_6,Z,6,6,0.007,uniform_circuit,bicycle_bivariate_72_12_6_memory_Z,x^3+y+y^2,y^3+x+x^2,CX,gari_pert8_1e-4,7,12000,2369,0.19741666666666666,0.887,0.887,68.7095,720.9409166666667
+bicycle_bivariate_72_12_6,Z,6,6,0.007,uniform_circuit,bicycle_bivariate_72_12_6_memory_Z,x^3+y+y^2,y^3+x+x^2,CX,gari_pert8_1e-4,8,12000,2336,0.19466666666666665,0.8909166666666667,0.8909166666666667,66.97891666666666,823.7518333333334

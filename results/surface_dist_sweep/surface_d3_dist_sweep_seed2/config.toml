@@ -1,0 +1,410 @@
+# Rotated surface code, d = 3, Z memory, p = 0.003: min-sum BP alone and with 8-member
+# PanDEMonium ensembles at 14 values of delta from 1e-6 to 1e-1, for four distributions
+# of the perturbation directions (direction seed 2), all on the same shots.
+
+[experiment]
+name       = "surface_d3_dist_sweep_seed2"
+output_dir = "results/surface_dist_sweep"
+seed       = 2
+
+[circuits]
+paths      = ["circuits/surface"]
+code       = "rotated_surface_code"
+memory     = "Z"
+distance   = 3
+error_rate = [0.003]
+
+[collection]
+max_shots     = 100000
+pieces        = 1
+mode          = "paired"
+save_shots    = true
+batch_seconds = 300
+
+[decoders.bp]
+backend  = "minsum_rust"
+dtype    = "f64"
+alpha    = 1.0
+max_iter = 1000
+
+[[setups]]
+name    = "bp"
+decoder = "bp"
+
+[[setups]]
+name          = "bp_ens8_sym_1e-6"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-6
+
+[[setups]]
+name          = "bp_ens8_sym_1e-5"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-5
+
+[[setups]]
+name          = "bp_ens8_sym_2.2e-5"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 2.1544346900318823e-05
+
+[[setups]]
+name          = "bp_ens8_sym_4.6e-5"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 4.641588833612782e-05
+
+[[setups]]
+name          = "bp_ens8_sym_1e-4"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-4
+
+[[setups]]
+name          = "bp_ens8_sym_2.2e-4"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 2.1544346900318823e-04
+
+[[setups]]
+name          = "bp_ens8_sym_4.6e-4"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 4.641588833612782e-04
+
+[[setups]]
+name          = "bp_ens8_sym_1e-3"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-3
+
+[[setups]]
+name          = "bp_ens8_sym_2.2e-3"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03
+
+[[setups]]
+name          = "bp_ens8_sym_4.6e-3"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 4.641588833612777e-03
+
+[[setups]]
+name          = "bp_ens8_sym_1e-2"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-2
+
+[[setups]]
+name          = "bp_ens8_sym_2.2e-2"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 2.1544346900318846e-02
+
+[[setups]]
+name          = "bp_ens8_sym_4.6e-2"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 4.641588833612779e-02
+
+[[setups]]
+name          = "bp_ens8_sym_1e-1"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-1
+
+[[setups]]
+name          = "bp_ens8_neg_1e-6"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-6
+perturb_range = [-1.0, 0.0]
+
+[[setups]]
+name          = "bp_ens8_neg_1e-5"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-5
+perturb_range = [-1.0, 0.0]
+
+[[setups]]
+name          = "bp_ens8_neg_2.2e-5"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 2.1544346900318823e-05
+perturb_range = [-1.0, 0.0]
+
+[[setups]]
+name          = "bp_ens8_neg_4.6e-5"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 4.641588833612782e-05
+perturb_range = [-1.0, 0.0]
+
+[[setups]]
+name          = "bp_ens8_neg_1e-4"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-4
+perturb_range = [-1.0, 0.0]
+
+[[setups]]
+name          = "bp_ens8_neg_2.2e-4"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 2.1544346900318823e-04
+perturb_range = [-1.0, 0.0]
+
+[[setups]]
+name          = "bp_ens8_neg_4.6e-4"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 4.641588833612782e-04
+perturb_range = [-1.0, 0.0]
+
+[[setups]]
+name          = "bp_ens8_neg_1e-3"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-3
+perturb_range = [-1.0, 0.0]
+
+[[setups]]
+name          = "bp_ens8_neg_2.2e-3"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03
+perturb_range = [-1.0, 0.0]
+
+[[setups]]
+name          = "bp_ens8_neg_4.6e-3"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 4.641588833612777e-03
+perturb_range = [-1.0, 0.0]
+
+[[setups]]
+name          = "bp_ens8_neg_1e-2"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-2
+perturb_range = [-1.0, 0.0]
+
+[[setups]]
+name          = "bp_ens8_neg_2.2e-2"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 2.1544346900318846e-02
+perturb_range = [-1.0, 0.0]
+
+[[setups]]
+name          = "bp_ens8_neg_4.6e-2"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 4.641588833612779e-02
+perturb_range = [-1.0, 0.0]
+
+[[setups]]
+name          = "bp_ens8_neg_1e-1"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-1
+perturb_range = [-1.0, 0.0]
+
+[[setups]]
+name          = "bp_ens8_pos_1e-6"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-6
+perturb_range = [0.0, 1.0]
+
+[[setups]]
+name          = "bp_ens8_pos_1e-5"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-5
+perturb_range = [0.0, 1.0]
+
+[[setups]]
+name          = "bp_ens8_pos_2.2e-5"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 2.1544346900318823e-05
+perturb_range = [0.0, 1.0]
+
+[[setups]]
+name          = "bp_ens8_pos_4.6e-5"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 4.641588833612782e-05
+perturb_range = [0.0, 1.0]
+
+[[setups]]
+name          = "bp_ens8_pos_1e-4"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-4
+perturb_range = [0.0, 1.0]
+
+[[setups]]
+name          = "bp_ens8_pos_2.2e-4"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 2.1544346900318823e-04
+perturb_range = [0.0, 1.0]
+
+[[setups]]
+name          = "bp_ens8_pos_4.6e-4"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 4.641588833612782e-04
+perturb_range = [0.0, 1.0]
+
+[[setups]]
+name          = "bp_ens8_pos_1e-3"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-3
+perturb_range = [0.0, 1.0]
+
+[[setups]]
+name          = "bp_ens8_pos_2.2e-3"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03
+perturb_range = [0.0, 1.0]
+
+[[setups]]
+name          = "bp_ens8_pos_4.6e-3"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 4.641588833612777e-03
+perturb_range = [0.0, 1.0]
+
+[[setups]]
+name          = "bp_ens8_pos_1e-2"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-2
+perturb_range = [0.0, 1.0]
+
+[[setups]]
+name          = "bp_ens8_pos_2.2e-2"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 2.1544346900318846e-02
+perturb_range = [0.0, 1.0]
+
+[[setups]]
+name          = "bp_ens8_pos_4.6e-2"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 4.641588833612779e-02
+perturb_range = [0.0, 1.0]
+
+[[setups]]
+name          = "bp_ens8_pos_1e-1"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-1
+perturb_range = [0.0, 1.0]
+
+[[setups]]
+name          = "bp_ens8_normal_1e-6"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-6
+perturb_dist  = "normal"
+
+[[setups]]
+name          = "bp_ens8_normal_1e-5"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-5
+perturb_dist  = "normal"
+
+[[setups]]
+name          = "bp_ens8_normal_2.2e-5"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 2.1544346900318823e-05
+perturb_dist  = "normal"
+
+[[setups]]
+name          = "bp_ens8_normal_4.6e-5"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 4.641588833612782e-05
+perturb_dist  = "normal"
+
+[[setups]]
+name          = "bp_ens8_normal_1e-4"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-4
+perturb_dist  = "normal"
+
+[[setups]]
+name          = "bp_ens8_normal_2.2e-4"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 2.1544346900318823e-04
+perturb_dist  = "normal"
+
+[[setups]]
+name          = "bp_ens8_normal_4.6e-4"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 4.641588833612782e-04
+perturb_dist  = "normal"
+
+[[setups]]
+name          = "bp_ens8_normal_1e-3"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-3
+perturb_dist  = "normal"
+
+[[setups]]
+name          = "bp_ens8_normal_2.2e-3"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03
+perturb_dist  = "normal"
+
+[[setups]]
+name          = "bp_ens8_normal_4.6e-3"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 4.641588833612777e-03
+perturb_dist  = "normal"
+
+[[setups]]
+name          = "bp_ens8_normal_1e-2"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-2
+perturb_dist  = "normal"
+
+[[setups]]
+name          = "bp_ens8_normal_2.2e-2"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 2.1544346900318846e-02
+perturb_dist  = "normal"
+
+[[setups]]
+name          = "bp_ens8_normal_4.6e-2"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 4.641588833612779e-02
+perturb_dist  = "normal"
+
+[[setups]]
+name          = "bp_ens8_normal_1e-1"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 1e-1
+perturb_dist  = "normal"

@@ -1,0 +1,2 @@
+code,memory,distance,rounds,error_rate,noise_model,circuit,A,B,basis,setup_a,setup_b,shots,errors_a,errors_b,both_failed,only_a_failed,only_b_failed,mcnemar_p,mean_iterations_a,mean_iterations_b,mean_iteration_diff,diff_ci95_low,diff_ci95_high
+bicycle_bivariate_72_12_6,Z,6,6,0.004,uniform_circuit,bicycle_bivariate_72_12_6_memory_Z,x^3+y+y^2,y^3+x+x^2,CX,bp,bp_ens8_2.2e-3,20121,6655,1638,1519,5136,119,0.0,458.04383479946324,151.95298444411313,-306.09085035535014,-311.17866401833805,-301.00303669236223

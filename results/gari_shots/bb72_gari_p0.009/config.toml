@@ -1,0 +1,28 @@
+# [[72,12,6]] BB code, Z memory, p = 0.009: saves shots for the GARI-NMS baseline
+# (baselines/gari/run_gari.py); the one-iteration BP setup is only a placeholder.
+
+[experiment]
+name       = "bb72_gari_p0.009"
+output_dir = "results/gari_shots"
+
+[circuits]
+paths      = ["circuits/bicycle_bivariate"]
+code       = "bicycle_bivariate_72_12_6"
+memory     = "Z"
+error_rate = [0.009]
+
+[collection]
+max_shots     = 6000
+pieces        = 1
+mode          = "paired"
+stop_rule     = "shots"
+save_shots    = true
+batch_seconds = 60
+
+[decoders.placeholder_bp1]
+backend  = "minsum_rust"
+max_iter = 1
+
+[[setups]]
+name    = "placeholder_bp1"
+decoder = "placeholder_bp1"

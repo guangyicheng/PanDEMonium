@@ -1,0 +1,38 @@
+# [[144,12,12]] BB code, Z memory, p = 0.003: min-sum BP alone and with an 8-member
+# PanDEMonium ensemble (delta = 2.2e-3), on the same shots.
+
+[experiment]
+name       = "bb144_bp_ler_p0.003"
+output_dir = "results/bp_ler"
+seed       = 1
+
+[circuits]
+paths      = ["circuits/bicycle_bivariate"]
+code       = "bicycle_bivariate_144_12_12"
+memory     = "Z"
+error_rate = [0.003]
+
+[collection]
+max_shots     = 100000
+max_errors    = 500
+pieces        = 1
+mode          = "paired"
+stop_rule     = "every"
+save_shots    = true
+batch_seconds = 300
+
+[decoders.bp]
+backend  = "minsum_rust"
+dtype    = "f64"
+alpha    = 1.0
+max_iter = 1000
+
+[[setups]]
+name    = "bp"
+decoder = "bp"
+
+[[setups]]
+name          = "bp_ens8_2.2e-3"
+decoder       = "bp"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03

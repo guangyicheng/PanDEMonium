@@ -1,0 +1,56 @@
+# Example replay: decode the shots of an earlier paired run with a new decoder,
+# and compare it with that run's decoders shot for shot.  The source is the run
+# of configs/example.toml, so run that first:
+#
+#   python -m perturbation_bp run configs/example.toml
+#   python -m perturbation_bp replay configs/replay_example.toml --plan --shards 4
+#   python -m perturbation_bp replay configs/replay_example.toml           # local: decode + merge
+#   python -m perturbation_bp replay configs/replay_example.toml --shard 0/4   # or one shard per job (0/4 .. 3/4), then:
+#   python -m perturbation_bp replay-merge configs/replay_example.toml
+#
+# The source must be a PAIRED run with save_shots = true (the default), and its
+# saved shots (shots/) must be on disk.  Its setups' per-shot results are copied
+# into this run's output, so summary.csv, paired.csv and sub_ensembles.csv cover
+# old and new setups together.  New setup names must differ from the source's.
+#
+# Chunks are the unit of work and of resuming: each is decoded once and written
+# atomically, and a rerun skips chunks already on disk.  Size them so one takes
+# minutes, not hours -- shots per chunk x seconds per shot for the NEW setups.
+
+[experiment]
+name       = "example_replay"
+output_dir = "results"
+seed       = 1                 # for any ensembles among the new setups
+
+[shots]
+source      = "results/example"
+chunk_shots = 1000
+# Any other key filters the source's circuits by metadata, as in [circuits]:
+# error_rate = [0.002, 0.004]
+
+# --- Or decode external shots instead of a source run ----------------------
+# Detection events and observable flips in any stim format (b8, 01, r8, ptb64,
+# hits, dets), plus the DEM to decode with.  Observable flips are required.
+# One entry per set of files; metadata labels its rows in the outputs.  Avoid
+# ptb64 unless the shot count is a multiple of 64 (it pads to groups of 64).
+#
+# [shots]
+# chunk_shots = 1000
+#
+# [[shots.external]]
+# dets        = "data/bb144_p0.003_dets.b8"
+# dets_format = "b8"
+# obs         = "data/bb144_p0.003_obs.b8"
+# obs_format  = "b8"
+# dem         = "data/bb144_p0.003.dem"
+# metadata    = { code = "bicycle_bivariate_144_12_12", memory = "Z", error_rate = 0.003 }
+
+# Plain min-sum BP from relay_bp's Rust package, as an extra baseline next to
+# the source run's decoders (named apart from the source's numpy "minsum").
+[decoders.minsum_rust]
+backend  = "minsum_rust"
+max_iter = 200
+
+[[setups]]
+name    = "minsum_rust"
+decoder = "minsum_rust"

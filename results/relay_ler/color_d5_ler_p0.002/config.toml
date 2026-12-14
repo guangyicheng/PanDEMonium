@@ -1,0 +1,68 @@
+# Superdense color code, d = 5, Z memory, p = 0.002: Relay-BP stopping after 1 or 5
+# solutions, each alone and with an 8-member PanDEMonium ensemble (delta = 1e-4), on the
+# same shots.
+
+[experiment]
+name       = "color_d5_ler_p0.002"
+output_dir = "results/relay_ler"
+seed       = 1
+
+[circuits]
+paths      = ["circuits/color"]
+code       = "superdense_color_code"
+memory     = "Z"
+distance   = 5
+error_rate = [0.002]
+
+[collection]
+max_shots     = 100000
+max_errors    = 650
+pieces        = 1
+mode          = "paired"
+stop_rule     = "relay_nconv5"
+save_shots    = true
+batch_seconds = 10
+
+[decoders.relay_nconv1]
+backend             = "relay_rust"
+dtype               = "f64"
+alpha               = 1.0
+gamma0              = 0.55
+pre_iter            = 80
+set_max_iter        = 60
+num_sets            = 300
+stop_nconv          = 1
+gamma_dist_interval = [-0.2818772865307423, 0.507058408968497]
+seed                = 0
+
+[decoders.relay_nconv5]
+backend             = "relay_rust"
+dtype               = "f64"
+alpha               = 1.0
+gamma0              = 0.55
+pre_iter            = 80
+set_max_iter        = 60
+num_sets            = 300
+stop_nconv          = 5
+gamma_dist_interval = [-0.2818772865307423, 0.507058408968497]
+seed                = 0
+
+[[setups]]
+name    = "relay_nconv1"
+decoder = "relay_nconv1"
+
+[[setups]]
+name    = "relay_nconv5"
+decoder = "relay_nconv5"
+
+[[setups]]
+name          = "relay_nconv1_ens8_1e-4"
+decoder       = "relay_nconv1"
+ensemble_size = 8
+perturb_size  = 1e-4
+
+[[setups]]
+name          = "relay_nconv5_ens8_1e-4"
+decoder       = "relay_nconv5"
+ensemble_size = 8
+perturb_size  = 1e-4

@@ -1,0 +1,9 @@
+matplotlib
+numpy
+pandas
+stim
+scipy
+sinter
+ldpc>=2
+relay-bp
+pytest

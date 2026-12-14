@@ -1,0 +1,17 @@
+code,memory,distance,rounds,error_rate,noise_model,circuit,basis,setup,members,shots,errors,logical_error_rate,converged_rate,valid_rate,mean_iterations,mean_member_iterations
+superdense_color_code,Z,5,5,0.005,uniform_circuit,superdense_color_code_memory_Z,CX,relay_nconv1_ens8_1e-4,1,7157,926,0.12938382003632806,0.9988822132178287,0.9988822132178287,160.40198407153835,160.40198407153835
+superdense_color_code,Z,5,5,0.005,uniform_circuit,superdense_color_code_memory_Z,CX,relay_nconv1_ens8_1e-4,2,7157,877,0.12253737599552886,0.9993013832611429,0.9993013832611429,90.9223138186391,329.01495039821157
+superdense_color_code,Z,5,5,0.005,uniform_circuit,superdense_color_code_memory_Z,CX,relay_nconv1_ens8_1e-4,3,7157,893,0.12477294955987145,0.9995808299566857,0.9995808299566857,67.8460248707559,492.9221740952913
+superdense_color_code,Z,5,5,0.005,uniform_circuit,superdense_color_code_memory_Z,CX,relay_nconv1_ens8_1e-4,4,7157,881,0.1230962693866145,0.9997205533044572,0.9997205533044572,53.911275674165154,662.8918541288249
+superdense_color_code,Z,5,5,0.005,uniform_circuit,superdense_color_code_memory_Z,CX,relay_nconv1_ens8_1e-4,5,7157,894,0.12491267290764287,0.9997205533044572,0.9997205533044572,44.8470029341903,825.562945368171
+superdense_color_code,Z,5,5,0.005,uniform_circuit,superdense_color_code_memory_Z,CX,relay_nconv1_ens8_1e-4,6,7157,894,0.12491267290764287,0.9997205533044572,0.9997205533044572,40.43635601509012,982.961436356015
+superdense_color_code,Z,5,5,0.005,uniform_circuit,superdense_color_code_memory_Z,CX,relay_nconv1_ens8_1e-4,7,7157,910,0.12714824647198547,0.9997205533044572,0.9997205533044572,37.00349308369429,1139.7810535140422
+superdense_color_code,Z,5,5,0.005,uniform_circuit,superdense_color_code_memory_Z,CX,relay_nconv1_ens8_1e-4,8,7157,917,0.12812630990638535,0.9997205533044572,0.9997205533044572,35.40282241162498,1306.5829258069023
+superdense_color_code,Z,5,5,0.005,uniform_circuit,superdense_color_code_memory_Z,CX,relay_nconv5_ens8_1e-4,1,7157,792,0.11066089143495879,0.9993013832611429,0.9993013832611429,948.4100880257091,948.4100880257091
+superdense_color_code,Z,5,5,0.005,uniform_circuit,superdense_color_code_memory_Z,CX,relay_nconv5_ens8_1e-4,2,7157,783,0.10940338130501606,0.9995808299566857,0.9995808299566857,736.3550370266871,1903.773229006567
+superdense_color_code,Z,5,5,0.005,uniform_circuit,superdense_color_code_memory_Z,CX,relay_nconv5_ens8_1e-4,3,7157,779,0.10884448791393042,0.9998602766522285,0.9998602766522285,644.6227469610172,2851.3799077825906
+superdense_color_code,Z,5,5,0.005,uniform_circuit,superdense_color_code_memory_Z,CX,relay_nconv5_ens8_1e-4,4,7157,771,0.10772670113175911,1.0,1.0,588.2034371943552,3804.0835545619675
+superdense_color_code,Z,5,5,0.005,uniform_circuit,superdense_color_code_memory_Z,CX,relay_nconv5_ens8_1e-4,5,7157,773,0.10800614782730195,1.0,1.0,551.549531926785,4748.799636719295
+superdense_color_code,Z,5,5,0.005,uniform_circuit,superdense_color_code_memory_Z,CX,relay_nconv5_ens8_1e-4,6,7157,770,0.10758697778398771,1.0,1.0,527.5517675003493,5699.823529411765
+superdense_color_code,Z,5,5,0.005,uniform_circuit,superdense_color_code_memory_Z,CX,relay_nconv5_ens8_1e-4,7,7157,767,0.10716780774067347,1.0,1.0,503.97331284057566,6648.037725303899
+superdense_color_code,Z,5,5,0.005,uniform_circuit,superdense_color_code_memory_Z,CX,relay_nconv5_ens8_1e-4,8,7157,762,0.1064691910018164,1.0,1.0,484.5064971356714,7591.098085790136

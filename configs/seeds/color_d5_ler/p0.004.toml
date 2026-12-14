@@ -1,0 +1,103 @@
+# Replays the saved shots of results/relay_ler/color_d5_ler_p0.004, redrawing Relay-BP's
+# memory strengths and the ensembles' perturbation directions with seeds 2 and 3 (the
+# source run used 0 and 1).
+
+[experiment]
+name       = "color_d5_ler_p0.004_s2-3"
+output_dir = "results/seeds/relay_ler"
+
+[shots]
+source      = "results/relay_ler/color_d5_ler_p0.004"
+chunk_shots = 80
+
+[decoders.relay_nconv1_s2]
+backend             = "relay_rust"
+dtype               = "f64"
+alpha               = 1.0
+gamma0              = 0.55
+pre_iter            = 80
+set_max_iter        = 60
+num_sets            = 300
+stop_nconv          = 1
+gamma_dist_interval = [-0.2818772865307423, 0.507058408968497]
+seed                = 2
+
+[decoders.relay_nconv5_s2]
+backend             = "relay_rust"
+dtype               = "f64"
+alpha               = 1.0
+gamma0              = 0.55
+pre_iter            = 80
+set_max_iter        = 60
+num_sets            = 300
+stop_nconv          = 5
+gamma_dist_interval = [-0.2818772865307423, 0.507058408968497]
+seed                = 2
+
+[decoders.relay_nconv1_s3]
+backend             = "relay_rust"
+dtype               = "f64"
+alpha               = 1.0
+gamma0              = 0.55
+pre_iter            = 80
+set_max_iter        = 60
+num_sets            = 300
+stop_nconv          = 1
+gamma_dist_interval = [-0.2818772865307423, 0.507058408968497]
+seed                = 3
+
+[decoders.relay_nconv5_s3]
+backend             = "relay_rust"
+dtype               = "f64"
+alpha               = 1.0
+gamma0              = 0.55
+pre_iter            = 80
+set_max_iter        = 60
+num_sets            = 300
+stop_nconv          = 5
+gamma_dist_interval = [-0.2818772865307423, 0.507058408968497]
+seed                = 3
+
+[[setups]]
+name    = "relay_nconv1_s2"
+decoder = "relay_nconv1_s2"
+
+[[setups]]
+name    = "relay_nconv5_s2"
+decoder = "relay_nconv5_s2"
+
+[[setups]]
+name          = "relay_nconv1_ens8_1e-4_s2"
+decoder       = "relay_nconv1_s2"
+ensemble_size = 8
+perturb_size  = 1e-4
+seed          = 2
+
+[[setups]]
+name          = "relay_nconv5_ens8_1e-4_s2"
+decoder       = "relay_nconv5_s2"
+ensemble_size = 8
+perturb_size  = 1e-4
+seed          = 2
+
+[[setups]]
+name    = "relay_nconv1_s3"
+decoder = "relay_nconv1_s3"
+
+[[setups]]
+name    = "relay_nconv5_s3"
+decoder = "relay_nconv5_s3"
+
+[[setups]]
+name          = "relay_nconv1_ens8_1e-4_s3"
+decoder       = "relay_nconv1_s3"
+ensemble_size = 8
+perturb_size  = 1e-4
+seed          = 3
+
+[[setups]]
+name          = "relay_nconv5_ens8_1e-4_s3"
+decoder       = "relay_nconv5_s3"
+ensemble_size = 8
+perturb_size  = 1e-4
+seed          = 3

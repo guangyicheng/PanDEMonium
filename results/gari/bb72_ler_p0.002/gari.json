@@ -1,0 +1,79 @@
+{
+ "source": "results/relay_ler/bb72_ler_p0.002",
+ "gari_nms": "gari-nms",
+ "gari_nms_commit": "6380d52e76d8c9cb0b4eedf3e8d2429b24cef78d",
+ "decodes": {
+  "gari": {
+   "max_iter": 400,
+   "seed": 1,
+   "prior_type": 0,
+   "schedule": 2,
+   "early_stopping": true,
+   "selection": "i",
+   "ensemble_size": 1,
+   "alpha": 0.9921875
+  },
+  "gari_ens2": {
+   "max_iter": 400,
+   "seed": 1,
+   "prior_type": 0,
+   "schedule": 2,
+   "early_stopping": true,
+   "selection": "i",
+   "ensemble_size": 2,
+   "alpha": 0.9921875
+  },
+  "gari_ens4": {
+   "max_iter": 400,
+   "seed": 1,
+   "prior_type": 0,
+   "schedule": 2,
+   "early_stopping": true,
+   "selection": "i",
+   "ensemble_size": 4,
+   "alpha": 0.9921875
+  },
+  "gari_ens8": {
+   "max_iter": 400,
+   "seed": 1,
+   "prior_type": 0,
+   "schedule": 2,
+   "early_stopping": true,
+   "selection": "i",
+   "ensemble_size": 8,
+   "alpha": 0.9921875
+  },
+  "gari_ens16": {
+   "max_iter": 400,
+   "seed": 1,
+   "prior_type": 0,
+   "schedule": 2,
+   "early_stopping": true,
+   "selection": "i",
+   "ensemble_size": 16,
+   "alpha": 0.9921875
+  },
+  "gari_ens24": {
+   "max_iter": 400,
+   "seed": 1,
+   "prior_type": 0,
+   "schedule": 2,
+   "early_stopping": true,
+   "selection": "i",
+   "ensemble_size": 24,
+   "alpha": 0.9921875
+  },
+  "gari_pert8_1e-4": {
+   "max_iter": 400,
+   "seed": 1,
+   "prior_type": 0,
+   "schedule": 2,
+   "early_stopping": true,
+   "selection": "i",
+   "members": 8,
+   "perturb_size": 0.0001,
+   "perturb_seed": 1,
+   "alpha": 0.9921875
+  }
+ }
+}

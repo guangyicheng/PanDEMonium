@@ -1,0 +1,198 @@
+# [[72,12,6]] BB code, Z memory, p = 0.004: Relay-BP (stopping after 5 solutions) alone
+# and with an 8-member PanDEMonium ensemble (delta = 1e-4) in f64, f32 and 6 fixed-point
+# formats, all on the same shots.
+
+[experiment]
+name       = "bb72_precision_relay"
+output_dir = "results/precision"
+seed       = 1
+
+[circuits]
+paths      = ["circuits/bicycle_bivariate"]
+code       = "bicycle_bivariate_72_12_6"
+memory     = "Z"
+error_rate = [0.004]
+
+[collection]
+max_shots     = 100000
+max_errors    = 650
+pieces        = 4
+mode          = "paired"
+stop_rule     = "relay_f64"
+save_shots    = true
+batch_seconds = 300
+
+[decoders.f64]
+backend             = "relay_rust"
+alpha               = 1.0
+gamma0              = 0.35
+pre_iter            = 80
+set_max_iter        = 60
+num_sets            = 300
+stop_nconv          = 5
+gamma_dist_interval = [-0.19860841075767474, 0.45604777171321076]
+seed                = 0
+dtype               = "f64"
+
+[decoders.f32]
+backend             = "relay_rust"
+alpha               = 1.0
+gamma0              = 0.35
+pre_iter            = 80
+set_max_iter        = 60
+num_sets            = 300
+stop_nconv          = 5
+gamma_dist_interval = [-0.19860841075767474, 0.45604777171321076]
+seed                = 0
+dtype               = "f32"
+
+[decoders.s128_b11]
+backend             = "relay_rust"
+alpha               = 1.0
+gamma0              = 0.35
+pre_iter            = 80
+set_max_iter        = 60
+num_sets            = 300
+stop_nconv          = 5
+gamma_dist_interval = [-0.19860841075767474, 0.45604777171321076]
+seed                = 0
+dtype               = "i32"
+data_scale_value    = 128.0
+max_data_value      = 2047.0
+
+[decoders.s32_b9]
+backend             = "relay_rust"
+alpha               = 1.0
+gamma0              = 0.35
+pre_iter            = 80
+set_max_iter        = 60
+num_sets            = 300
+stop_nconv          = 5
+gamma_dist_interval = [-0.19860841075767474, 0.45604777171321076]
+seed                = 0
+dtype               = "i32"
+data_scale_value    = 32.0
+max_data_value      = 511.0
+
+[decoders.s8_b7]
+backend             = "relay_rust"
+alpha               = 1.0
+gamma0              = 0.35
+pre_iter            = 80
+set_max_iter        = 60
+num_sets            = 300
+stop_nconv          = 5
+gamma_dist_interval = [-0.19860841075767474, 0.45604777171321076]
+seed                = 0
+dtype               = "i32"
+data_scale_value    = 8.0
+max_data_value      = 127.0
+
+[decoders.s4_b6]
+backend             = "relay_rust"
+alpha               = 1.0
+gamma0              = 0.35
+pre_iter            = 80
+set_max_iter        = 60
+num_sets            = 300
+stop_nconv          = 5
+gamma_dist_interval = [-0.19860841075767474, 0.45604777171321076]
+seed                = 0
+dtype               = "i32"
+data_scale_value    = 4.0
+max_data_value      = 63.0
+
+[decoders.s8_b8]
+backend             = "relay_rust"
+alpha               = 1.0
+gamma0              = 0.35
+pre_iter            = 80
+set_max_iter        = 60
+num_sets            = 300
+stop_nconv          = 5
+gamma_dist_interval = [-0.19860841075767474, 0.45604777171321076]
+seed                = 0
+dtype               = "i32"
+data_scale_value    = 8.0
+max_data_value      = 255.0
+
+[decoders.s8_b6]
+backend             = "relay_rust"
+alpha               = 1.0
+gamma0              = 0.35
+pre_iter            = 80
+set_max_iter        = 60
+num_sets            = 300
+stop_nconv          = 5
+gamma_dist_interval = [-0.19860841075767474, 0.45604777171321076]
+seed                = 0
+dtype               = "i32"
+data_scale_value    = 8.0
+max_data_value      = 63.0
+
+[[setups]]
+name    = "relay_f64"
+decoder = "f64"
+[[setups]]
+name          = "relay_f64_ens8_1e-4"
+decoder       = "f64"
+ensemble_size = 8
+perturb_size  = 1e-4
+
+[[setups]]
+name    = "relay_f32"
+decoder = "f32"
+[[setups]]
+name          = "relay_f32_ens8_1e-4"
+decoder       = "f32"
+ensemble_size = 8
+perturb_size  = 1e-4
+
+[[setups]]
+name    = "relay_s128_b11"
+decoder = "s128_b11"
+[[setups]]
+name          = "relay_s128_b11_ens8_1e-4"
+decoder       = "s128_b11"
+ensemble_size = 8
+perturb_size  = 1e-4
+
+[[setups]]
+name    = "relay_s32_b9"
+decoder = "s32_b9"
+[[setups]]
+name          = "relay_s32_b9_ens8_1e-4"
+decoder       = "s32_b9"
+ensemble_size = 8
+perturb_size  = 1e-4
+
+[[setups]]
+name    = "relay_s8_b7"
+decoder = "s8_b7"
+[[setups]]
+name          = "relay_s8_b7_ens8_1e-4"
+decoder       = "s8_b7"
+ensemble_size = 8
+perturb_size  = 1e-4
+
+[[setups]]
+name    = "relay_s4_b6"
+decoder = "s4_b6"
+[[setups]]
+name          = "relay_s4_b6_ens8_1e-4"
+decoder       = "s4_b6"
+ensemble_size = 8
+perturb_size  = 1e-4
+
+[[setups]]
+name    = "relay_s8_b8"
+decoder = "s8_b8"
+[[setups]]
+name          = "relay_s8_b8_ens8_1e-4"
+decoder       = "s8_b8"
+ensemble_size = 8
+perturb_size  = 1e-4
+
+[[setups]]
+name    = "relay_s8_b6"
+decoder = "s8_b6"

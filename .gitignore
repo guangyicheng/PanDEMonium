@@ -1,0 +1,16 @@
+# Python and tooling
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+
+# Run outputs. Each run folder's tables and per_shot/ files are tracked; raw shots,
+# replay chunks and sinter's per-shard resume files are not.
+**/results/**/shots/
+**/results/**/replay/
+**/results/**/chunks/
+**/results/**/graphs/
+**/results/**/sinter/
+
+# Hardware per-shot results come from rerunning the decoding (hardware/README.md).
+hardware/**/per_shot/

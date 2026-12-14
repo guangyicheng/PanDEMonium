@@ -1,0 +1,189 @@
+# [[72,12,6]] BB code, Z memory, p = 0.004: min-sum BP alone and with an 8-member
+# PanDEMonium ensemble (delta = 2.2e-3) in f64, f32 and 8 fixed-point formats, all on
+# the same shots.
+
+[experiment]
+name       = "bb72_precision_bp_alpha1"
+output_dir = "results/precision"
+seed       = 1
+
+[circuits]
+paths      = ["circuits/bicycle_bivariate"]
+code       = "bicycle_bivariate_72_12_6"
+memory     = "Z"
+error_rate = [0.004]
+
+[collection]
+max_shots     = 20000
+max_errors    = 650
+pieces        = 1
+mode          = "paired"
+stop_rule     = "bp_f64_ens8_2.2e-3"
+save_shots    = true
+batch_seconds = 300
+
+[decoders.f64]
+backend  = "minsum_rust"
+alpha    = 1.0
+max_iter = 1000
+dtype    = "f64"
+
+[decoders.f32]
+backend  = "minsum_rust"
+alpha    = 1.0
+max_iter = 1000
+dtype    = "f32"
+
+[decoders.s128_b11]
+backend  = "minsum_rust"
+alpha    = 1.0
+max_iter = 1000
+dtype    = "i32"
+data_scale_value = 128.0
+max_data_value   = 2047.0
+
+[decoders.s32_b9]
+backend  = "minsum_rust"
+alpha    = 1.0
+max_iter = 1000
+dtype    = "i32"
+data_scale_value = 32.0
+max_data_value   = 511.0
+
+[decoders.s8_b7]
+backend  = "minsum_rust"
+alpha    = 1.0
+max_iter = 1000
+dtype    = "i32"
+data_scale_value = 8.0
+max_data_value   = 127.0
+
+[decoders.s4_b6]
+backend  = "minsum_rust"
+alpha    = 1.0
+max_iter = 1000
+dtype    = "i32"
+data_scale_value = 4.0
+max_data_value   = 63.0
+
+[decoders.s2_b5]
+backend  = "minsum_rust"
+alpha    = 1.0
+max_iter = 1000
+dtype    = "i32"
+data_scale_value = 2.0
+max_data_value   = 31.0
+
+[decoders.s8_b8]
+backend  = "minsum_rust"
+alpha    = 1.0
+max_iter = 1000
+dtype    = "i32"
+data_scale_value = 8.0
+max_data_value   = 255.0
+
+[decoders.s8_b6]
+backend  = "minsum_rust"
+alpha    = 1.0
+max_iter = 1000
+dtype    = "i32"
+data_scale_value = 8.0
+max_data_value   = 63.0
+
+[decoders.s8_b5]
+backend  = "minsum_rust"
+alpha    = 1.0
+max_iter = 1000
+dtype    = "i32"
+data_scale_value = 8.0
+max_data_value   = 31.0
+
+[[setups]]
+name    = "bp_f64"
+decoder = "f64"
+[[setups]]
+name          = "bp_f64_ens8_2.2e-3"
+decoder       = "f64"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03
+
+[[setups]]
+name    = "bp_f32"
+decoder = "f32"
+[[setups]]
+name          = "bp_f32_ens8_2.2e-3"
+decoder       = "f32"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03
+
+[[setups]]
+name    = "bp_s128_b11"
+decoder = "s128_b11"
+[[setups]]
+name          = "bp_s128_b11_ens8_2.2e-3"
+decoder       = "s128_b11"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03
+
+[[setups]]
+name    = "bp_s32_b9"
+decoder = "s32_b9"
+[[setups]]
+name          = "bp_s32_b9_ens8_2.2e-3"
+decoder       = "s32_b9"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03
+
+[[setups]]
+name    = "bp_s8_b7"
+decoder = "s8_b7"
+[[setups]]
+name          = "bp_s8_b7_ens8_2.2e-3"
+decoder       = "s8_b7"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03
+
+[[setups]]
+name    = "bp_s4_b6"
+decoder = "s4_b6"
+[[setups]]
+name          = "bp_s4_b6_ens8_2.2e-3"
+decoder       = "s4_b6"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03
+
+[[setups]]
+name    = "bp_s2_b5"
+decoder = "s2_b5"
+[[setups]]
+name          = "bp_s2_b5_ens8_2.2e-3"
+decoder       = "s2_b5"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03
+
+[[setups]]
+name    = "bp_s8_b8"
+decoder = "s8_b8"
+[[setups]]
+name          = "bp_s8_b8_ens8_2.2e-3"
+decoder       = "s8_b8"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03
+
+[[setups]]
+name    = "bp_s8_b6"
+decoder = "s8_b6"
+[[setups]]
+name          = "bp_s8_b6_ens8_2.2e-3"
+decoder       = "s8_b6"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03
+
+[[setups]]
+name    = "bp_s8_b5"
+decoder = "s8_b5"
+[[setups]]
+name          = "bp_s8_b5_ens8_2.2e-3"
+decoder       = "s8_b5"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03

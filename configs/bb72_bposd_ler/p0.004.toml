@@ -1,0 +1,40 @@
+# [[72,12,6]] BB code, Z memory, p = 0.004: BP+OSD alone and with an 8-member
+# PanDEMonium ensemble (delta = 2.2e-3), on the same shots.
+
+[experiment]
+name       = "bb72_bposd_ler_p0.004"
+output_dir = "results/relay_compare"
+seed       = 1
+
+[circuits]
+paths      = ["circuits/bicycle_bivariate"]
+code       = "bicycle_bivariate_72_12_6"
+memory     = "Z"
+error_rate = [0.004]
+
+[collection]
+max_shots     = 50000
+max_errors    = 650
+pieces        = 1
+mode          = "paired"
+stop_rule     = "bposd_ens8_2.2e-3"
+save_shots    = true
+batch_seconds = 120
+
+[decoders.bposd]
+backend      = "ldpc"
+method       = "min_sum"
+alpha        = 1.125
+max_iter     = 1000
+osd_order    = 7
+osd_cs_count = 7
+
+[[setups]]
+name    = "bposd"
+decoder = "bposd"
+
+[[setups]]
+name          = "bposd_ens8_2.2e-3"
+decoder       = "bposd"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03

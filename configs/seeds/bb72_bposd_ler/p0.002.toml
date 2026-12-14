@@ -1,0 +1,33 @@
+# Replays the saved shots of results/relay_compare/bb72_bposd_ler_p0.002 with the
+# ensemble's perturbation directions drawn from seeds 2 and 3 (the source run used seed
+# 1).
+
+[experiment]
+name       = "bb72_bposd_ler_p0.002_s2-3"
+output_dir = "results/seeds/relay_compare"
+
+[shots]
+source      = "results/relay_compare/bb72_bposd_ler_p0.002"
+chunk_shots = 250
+
+[decoders.bposd]
+backend      = "ldpc"
+method       = "min_sum"
+alpha        = 1.125
+max_iter     = 1000
+osd_order    = 7
+osd_cs_count = 7
+
+[[setups]]
+name          = "bposd_ens8_2.2e-3_s2"
+decoder       = "bposd"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03
+seed          = 2
+
+[[setups]]
+name          = "bposd_ens8_2.2e-3_s3"
+decoder       = "bposd"
+ensemble_size = 8
+perturb_size  = 2.1544346900318843e-03
+seed          = 3
