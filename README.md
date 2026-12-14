@@ -21,7 +21,7 @@ configs/           one config per run in the paper; configs/seeds/ replays them 
 circuits/          the stim circuits those configs select
 results/           aggregated results of every run (summary.csv, paired.csv, sub_ensembles.csv, ...)
 plotting/          the paper's figure scripts (plotting/paper_versions/) and shared style
-figures/           the paper's figures as published, and tex_numbers.txt (the numbers quoted in the text)
+figures/           the paper's figures as published
 hardware/          IQM and Quantinuum: syndrome data ready to decode, decoding configs, results (see hardware/README.md)
 baselines/gari/    runs the GARI-NMS decoder on a run's saved shots
 tests/
@@ -87,7 +87,6 @@ python plotting/paper_versions/plot_relay.py --seeded
 | `gari/*` | `plot_gari.py` | `gari/*`, `relay_ler/bb72_ler_*` |
 | `precision` | `plot_precision.py` | `precision/*` |
 | `distributions` | `plot_distributions.py` | `surface_dist_sweep/*` |
-| `tex_numbers.txt` | `headline_numbers.py` | as the figures above |
 | `hardware/*` | `replay` on `hardware/*/configs/*.toml`, then `hardware/summarize.py` and `hardware/plot_hardware.py` | `hardware/iqm/results/iqm`, `hardware/quantinuum/results/quantinuum` |
 
 With `--seeded`, every run that has seed replays is read together with its
